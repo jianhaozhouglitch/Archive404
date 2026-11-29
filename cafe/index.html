@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101512">
+  <link rel="icon" href="data:,">
+  <title>最后一杯咖啡 · 第404号档案馆</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/","@sparkjsdev/spark":"./vendor/spark.module.js"}}</script>
+</head>
+<body>
+  <canvas id="view" aria-label="第一人称酒馆场景" tabindex="-1"></canvas>
+  <div id="vignette"></div><div id="warmth"></div>
+  <section id="menu" class="overlay">
+    <div class="opening">
+      <div class="archive">第404号档案馆 · 第三阶段</div>
+      <h1>夜游者 · 最后一杯咖啡</h1>
+      <p id="status" role="status">正在打开酒馆的记忆…</p>
+      <div class="btn-row">
+        <button id="enter" disabled>进入记忆</button>
+        <button id="coverBack" class="secondary">返回白色展厅</button>
+      </div>
+      <div class="keys"><span><kbd>WASD</kbd> 行走</span><span>按住鼠标拖动 / <kbd>←</kbd><kbd>→</kbd> 环顾</span><span><kbd>Shift</kbd> 加速</span><span><kbd>E</kbd> / 单击 交互</span><span><kbd>L</kbd> 切换锁定视角</span><span><kbd>Esc</kbd> 暂停</span></div>
+    </div>
+  </section>
+  <div id="hud" hidden>
+    <div class="mission"><small>当前任务</small><div id="mission"></div></div>
+    <button id="sfxBtn" class="sfx-pill" type="button" title="切换音效 (M)">音效：开</button>
+    <div id="cross"></div><div id="marker" hidden></div>
+    <div id="hint" hidden><kbd>E</kbd> <span></span></div>
+    <div id="subtitle" hidden><small id="speaker"></small><p id="line"></p><span><kbd>E</kbd> 继续</span></div>
+  </div>
+  <section id="pause" class="modal" hidden>
+    <div class="sheet"><div class="archive">第404号档案馆</div><h2>记忆暂停</h2><div class="btn-row"><button id="resume">继续游戏</button><button id="backGallery" class="secondary">返回白色展厅</button></div><p class="keys">WASD 行走 · 鼠标环顾 · Shift 加速 · E 交互</p></div>
+  </section>
+  <section id="end" class="modal" hidden>
+    <div class="sheet"><div class="archive">第404号档案馆</div><h2>夜游者 · 记忆已归档</h2><p>记忆信物已归档 · 素圈银戒指<br>周围的墨色缓缓退去，主展厅正在召唤你归位。</p><div class="btn-row"><button id="returnGallery">返回第404号档案馆</button><button id="restart" class="secondary">重访酒馆</button></div></div>
+  </section>
+  <output id="stats" hidden></output>
+  <script type="module">
+    import('./game.js').then(m => m.startGame()).then(game => {
+      window.dispatchEvent(new CustomEvent('archive404:ready',{detail:game}));
+    }).catch(error => {
+      console.error(error);
+      document.querySelector('#status').textContent = '场景加载失败。' + error.message;
+      const button = document.querySelector('#enter');
+      button.disabled = false; button.textContent = '重新加载'; button.onclick = () => location.reload();
+    });
+  </script>
+</body>
+</html>

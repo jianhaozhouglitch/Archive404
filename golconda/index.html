@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#9eacbc">
+  <link rel="icon" href="data:,">
+  <title>戈尔康达 · 第404号档案馆</title>
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"../cafe/vendor/three.module.js","three/addons/":"../cafe/vendor/addons/","@sparkjsdev/spark":"../cafe/vendor/spark.module.js"}}</script>
+</head>
+<body>
+  <canvas id="view" tabindex="-1" aria-label="戈尔康达四合院"></canvas>
+  <main id="cover">
+    <div class="titleblock">
+      <p class="series">第404号档案馆 · 第二阶段</p>
+      <h1 class="court-title"><img src="./assets/title-golconda.png" width="1296" height="307" alt="戈尔康达"></h1>
+      <p id="opening" role="status">正在显现红屋顶下的庭院…</p>
+      <div class="cover-actions">
+        <button id="enter" disabled>穿过门洞</button>
+        <button id="coverBack" class="secondary">返回白色展厅</button>
+      </div>
+      <p class="controls">WASD 移动　·　E 上升 / Q 下降　·　按住鼠标拖动 / ←→ 环顾　·　左键点选礼帽绅士　·　L 切换锁定视角　·　M 音效　·　Esc 暂停</p>
+    </div>
+  </main>
+  <section id="hud" hidden>
+    <div class="objective">
+      <span>当前任务</span>
+      <strong id="mission">穿过门洞</strong>
+      <small id="count"></small>
+    </div>
+    <button id="sfxBtn" class="sfx-pill" type="button" title="切换音效 (M)">音效：开</button>
+    <div id="cross"></div>
+    <div id="use" hidden></div>
+    <p id="caption" role="status"></p>
+  </section>
+  <section id="pause" hidden>
+    <div class="pause-box">
+      <p class="series">第404号档案馆</p>
+      <h2 class="court-title"><img src="./assets/title-pause.png" width="1315" height="303" alt="记忆暂停"></h2>
+      <div class="pause-actions">
+        <button id="resume">继续飞行</button>
+        <button id="backGallery" class="secondary">返回白色展厅</button>
+      </div>
+    </div>
+  </section>
+  <section id="transition" hidden>
+    <div class="transition-box">
+      <p class="series">记忆信物已提取 · 卡带式八音盒机芯 / 咖啡券</p>
+      <h2>正在弹回第404号档案馆…</h2>
+      <p class="transition-sub">悬浮的人群化为飞鸟散去，神经连接正在回拉至主展厅</p>
+      <div class="pause-actions" style="justify-content:center;margin-top:1.3rem">
+        <button id="returnNow">立即返回主展厅</button>
+        <button id="replay" class="secondary" onclick="location.reload()">再玩一次</button>
+      </div>
+    </div>
+  </section>
+  <script type="module">
+    document.getElementById('coverBack').onclick = () => location.assign('../index.html?from=golconda');
+    import('./game.js').then(m => m.start()).catch(e => {
+      console.error(e);
+      const op = document.getElementById('opening');
+      const en = document.getElementById('enter');
+      op.textContent = '庭院加载失败。' + e.message;
+      en.disabled = false;
+      en.textContent = '重新载入';
+      en.onclick = () => location.reload();
+    });
+  </script>
+</body>
+</html>
